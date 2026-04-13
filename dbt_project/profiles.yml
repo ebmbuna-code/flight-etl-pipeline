@@ -1,0 +1,10 @@
+flights_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: sqlite
+      threads: 1
+      database: flights
+      schemas_and_paths:
+        main: /tmp/flights.db
+      schema_directory: /tmp

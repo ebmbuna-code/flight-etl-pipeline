@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: flights_raw
+    database: flights
+    schema: main
+    tables:
+      - name: raw_flights
+        description: "Raw flight routes ingested from OpenFlights public dataset"
+
+models:
+  - name: stg_flights
+    description: "Cleaned and standardized flight routes"
+    columns:
+      - name: airline_code
+        description: "IATA airline code"
+        tests:
+          - not_null
+      - name: origin_iata
+        description: "Origin airport IATA code (3 chars)"
+        tests:
+          - not_null
+      - name: destination_iata
+        description: "Destination airport IATA code (3 chars)"
+        tests:
+          - not_null
+      - name: num_stops
+        description: "Number of stops (0 = direct flight)"
+        tests:
+          - not_null
+
+  - name: mart_airline_performance
+    description: "Airline-level aggregated performance metrics"
+    columns:
+      - name: airline_code
+        description: "IATA airline code"
+        tests:
+          - not_null
+          - unique
+      - name: total_routes
+        tests:
+          - not_null
+      - name: direct_route_pct
+        description: "Percentage of direct routes out of total"
